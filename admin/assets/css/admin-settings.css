@@ -1,0 +1,858 @@
+/**
+ * Consent Studio CMP - Admin Settings Styles
+ *
+ * Clean, modern WordPress-native admin interface
+ * Brand colors: Green #37b79f (primary), Blue #2CB7DA, Red #f52a62, Yellow #ffbd4d, Grey #f6f6f6
+ * Fonts: Rubik 600 (headings), Poppins 500 (body)
+ * Spacing: Multiples of 16px (8px, 16px, 24px, 32px)
+ *
+ * @package ConsentStudio\CMP
+ * @since 1.0.0
+ */
+
+/* ==========================================================================
+   Fonts (Bunny CDN)
+   ========================================================================== */
+
+@import url(https://fonts.bunny.net/css?family=poppins:400,600|rubik:400,600);
+
+/* ==========================================================================
+   Notifications
+   ========================================================================== */
+
+.cs-notification {
+	position: fixed;
+	bottom: 32px;
+	left: 50%;
+	transform: translateX(-50%);
+	background: #ffffff;
+	border-radius: 4px;
+	padding: 16px 24px;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+	z-index: 1000;
+	min-width: 320px;
+	max-width: 500px;
+	opacity: 1;
+	transition: opacity 0.3s ease;
+	font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.cs-notification.cs-notification-fade-out {
+	opacity: 0;
+}
+
+.cs-notification-success {
+	border-left: 4px solid #37b79f;
+}
+
+.cs-notification-error {
+	border-left: 4px solid #f52a62;
+}
+
+.cs-notification p {
+	margin: 0;
+	font-size: 14px;
+	line-height: 1.6;
+	color: #1d2327;
+	font-weight: 500;
+}
+
+/* ==========================================================================
+   Page Layout & Structure
+   ========================================================================== */
+
+/* Make the WordPress body content full-width for Consent Studio pages */
+body.settings_page_consent-studio-cmp #wpcontent {
+	padding-left: 0;
+}
+
+/* Hide default WordPress notices on our settings page (we use custom notifications) */
+body.settings_page_consent-studio-cmp .notice,
+body.settings_page_consent-studio-cmp .updated,
+body.settings_page_consent-studio-cmp .error {
+	display: none !important;
+}
+
+body.settings_page_consent-studio-cmp .wpbody-content {
+	display: flex;
+	flex-direction: column;
+	font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen-Sans, Ubuntu, Cantarell, 'Helvetica Neue', sans-serif;
+	font-weight: 400;
+}
+
+.consent-studio-cmp-settings {
+	flex: 1;
+	width: 100%;
+	margin: 0 0 32px;
+}
+
+/* Header inspired by WordPress privacy-settings-header */
+.cs-settings-header {
+	text-align: center;
+	margin: 0 0 32px;
+	background: #fff;
+	border-bottom: 1px solid #dcdcde;
+}
+
+.cs-title-section {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	clear: both;
+	padding-top: 16px;
+	gap: 16px;
+}
+
+.cs-title-section h1 {
+	display: inline-block;
+	font-weight: 600;
+	margin: 0;
+	padding: 9px 0 4px;
+	line-height: 1.3;
+}
+
+/* Tabs wrapper inspired by privacy-settings-tabs-wrapper */
+.cs-tabs-wrapper {
+	display: inline-grid;
+	grid-template-columns: repeat(4, 1fr);
+	vertical-align: top;
+	gap: 0;
+}
+
+.cs-tab {
+	display: block;
+	text-decoration: none;
+	color: inherit;
+	padding: 8px 16px 16px;
+	margin: 0 16px;
+	transition: box-shadow .3s ease-in-out;
+	font-family: 'Rubik', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+	font-weight: 400;
+	font-size: 14px;
+}
+
+.cs-tab:focus {
+	color: #1d2327;
+	outline: 1px solid #787c82;
+	box-shadow: none;
+}
+
+.cs-tab.active {
+	box-shadow: inset 0 -3px #37b79f;
+	font-weight: 600;
+	color: #1d2327;
+}
+
+.cs-tab:hover {
+	color: #1d2327;
+}
+
+.cs-tab-external {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.cs-logo-text {
+	background: linear-gradient(135deg, #37b79f 0%, #2a9582 100%);
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: transparent;
+	background-clip: text;
+}
+
+/* Apply Rubik to all headings */
+h1, h2, h3, h4, h5, h6,
+.cs-page-title,
+.cs-card h2,
+.cs-card h3,
+.cs-info-card-box h3 {
+	font-family: 'Rubik', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+	font-weight: 600;
+}
+
+/* ==========================================================================
+   Info Card
+   ========================================================================== */
+
+.cs-info-card {
+	background: #f6f6f6;
+	border-left: 4px solid #37b79f;
+	padding: 16px 24px;
+	margin-bottom: 32px;
+	border-radius: 0 4px 4px 0;
+	display: flex;
+	align-items: flex-start;
+	gap: 16px;
+}
+
+/* Phosphor icons are styled inline in the template */
+
+.cs-info-card p {
+	margin: 0;
+	font-size: 14px;
+	line-height: 1.6;
+	color: #1d2327;
+}
+
+.cs-info-card a {
+	color: #37b79f;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.cs-info-card a {
+	color: #37b79f;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.cs-info-card a:hover {
+	color: #2a9582;
+	text-decoration: underline;
+}
+
+.cs-subscription-notice {
+	margin-top: 0;
+}
+
+.cs-subtext {
+	margin-top: 8px !important;
+	font-size: 13px;
+	color: #646970;
+	font-style: italic;
+}
+
+/* ==========================================================================
+   Tab Content
+   ========================================================================== */
+
+.cs-tab-content {
+	max-width: 1200px;
+	margin: 0 auto 80px; /* Space for fixed save bar */
+}
+
+.cs-tab-pane {
+	display: none;
+}
+
+.cs-tab-pane.active {
+	display: block;
+}
+
+/* ==========================================================================
+   Cards
+   ========================================================================== */
+
+.cs-card {
+	background: #ffffff;
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+	padding: 24px;
+	margin-bottom: 20px;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.cs-card:last-child {
+	margin-bottom: 0;
+}
+
+.cs-card h2,
+.cs-card h3 {
+	margin-top: 0;
+	margin-bottom: 16px;
+	font-size: 18px;
+	font-weight: 600;
+	color: #1d2327;
+}
+
+.cs-card h3 {
+	font-size: 16px;
+}
+
+/* Consent groups grid */
+.cs-consent-groups-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+	gap: 16px;
+}
+
+.cs-consent-fieldset {
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+	padding: 16px;
+	margin: 0;
+	background: #f9f9f9;
+}
+
+.cs-consent-fieldset legend {
+	font-family: 'Rubik', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+	font-size: 14px;
+	font-weight: 600;
+	color: #1d2327;
+	padding: 0 8px;
+}
+
+.cs-consent-fieldset .form-table {
+	margin: 0;
+}
+
+.cs-card .form-table {
+	margin-top: 0;
+}
+
+.cs-card .form-table th {
+	padding: 8px 0;
+	width: 240px;
+	font-weight: 500;
+}
+
+.cs-card .form-table td {
+	padding: 8px 0;
+}
+
+.cs-card .form-table tr:first-child th,
+.cs-card .form-table tr:first-child td {
+	padding-top: 0;
+}
+
+.cs-card .description {
+	margin-top: 6px;
+	font-size: 13px;
+	color: #646970;
+	line-height: 1.5;
+}
+
+/* ==========================================================================
+   Toggle Switch
+   ========================================================================== */
+
+.cs-toggle {
+	position: relative;
+	display: inline-block;
+	width: 48px;
+	height: 24px;
+	margin: 0;
+}
+
+.cs-toggle input[type="checkbox"] {
+	opacity: 0;
+	width: 0;
+	height: 0;
+	position: absolute;
+}
+
+.cs-toggle-slider {
+	position: absolute;
+	cursor: pointer;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	background-color: #8c8f94;
+	transition: all 0.3s ease;
+	border-radius: 24px;
+}
+
+.cs-toggle-slider:before {
+	position: absolute;
+	content: "";
+	height: 18px;
+	width: 18px;
+	left: 3px;
+	bottom: 3px;
+	background-color: white;
+	transition: all 0.3s ease;
+	border-radius: 50%;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.cs-toggle input:checked + .cs-toggle-slider {
+	background-color: #37b79f;
+}
+
+.cs-toggle input:checked + .cs-toggle-slider:before {
+	transform: translateX(24px);
+}
+
+.cs-toggle input:focus + .cs-toggle-slider {
+	box-shadow: 0 0 0 3px rgba(55, 183, 159, 0.2);
+}
+
+.cs-toggle input:disabled + .cs-toggle-slider {
+	opacity: 0.5;
+	cursor: not-allowed;
+}
+
+/* ==========================================================================
+   Regional Defaults
+   ========================================================================== */
+
+.cs-empty-state {
+	text-align: center;
+	padding: 40px 20px;
+	color: #646970;
+	font-style: italic;
+	background: #f6f6f6;
+	border-radius: 4px;
+	margin-bottom: 16px;
+}
+
+.cs-regional-item {
+	background: #f6f6f6;
+	border: 1px solid #dcdcde;
+	border-radius: 6px;
+	padding: 20px;
+	margin-bottom: 16px;
+}
+
+.cs-regional-header {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin-bottom: 16px;
+	padding-bottom: 16px;
+	border-bottom: 1px solid #dcdcde;
+}
+
+.cs-regional-header label {
+	font-weight: 500;
+	margin: 0;
+	flex-shrink: 0;
+}
+
+.cs-regional-header input {
+	flex: 1;
+}
+
+.cs-regional-header .cs-remove-region {
+	flex-shrink: 0;
+}
+
+.cs-regional-consents {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+	gap: 12px;
+}
+
+.cs-consent-field {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.cs-consent-field label {
+	font-size: 12px;
+	font-weight: 500;
+	color: #646970;
+	text-transform: uppercase;
+	letter-spacing: 0.5px;
+	margin: 0;
+}
+
+.cs-consent-field select {
+	width: 100%;
+}
+
+#add-region {
+	display: inline-flex;
+	align-items: center;
+}
+
+/* ==========================================================================
+   Save Bar
+   ========================================================================== */
+
+.cs-save-bar {
+	position: fixed;
+	bottom: 0;
+	left: 160px; /* WordPress admin menu width */
+	right: 0;
+	background: #ffffff;
+	border-top: 1px solid #c3c4c7;
+	padding: 16px 24px;
+	box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.05);
+	z-index: 100;
+}
+
+/* Adjust for folded admin menu */
+body.folded .cs-save-bar {
+	left: 36px;
+}
+
+/* Adjust for mobile */
+@media screen and (max-width: 782px) {
+	.cs-save-bar {
+		left: 0;
+	}
+}
+
+.cs-save-bar .button-primary {
+	background: #37b79f;
+	border-color: #37b79f;
+	text-shadow: none;
+	box-shadow: none;
+	font-weight: 600;
+	padding: 8px 24px;
+	height: auto;
+	font-size: 14px;
+}
+
+.cs-save-bar .button-primary:hover,
+.cs-save-bar .button-primary:focus {
+	background: #2e9e87;
+	border-color: #2e9e87;
+}
+
+/* ==========================================================================
+   Form Elements
+   ========================================================================== */
+
+.cs-settings-form input[type="text"],
+.cs-settings-form input[type="number"],
+.cs-settings-form select {
+	border-color: #dcdcde;
+	border-radius: 4px;
+}
+
+.cs-settings-form input[type="text"]:focus,
+.cs-settings-form input[type="number"]:focus,
+.cs-settings-form select:focus {
+	border-color: #37b79f;
+	box-shadow: 0 0 0 1px #37b79f;
+	outline: none;
+}
+
+.cs-settings-form input[type="text"]:focus:invalid,
+.cs-settings-form input[type="number"]:focus:invalid,
+.cs-settings-form select:focus:invalid {
+	border-color: #f52a62;
+	box-shadow: 0 0 0 1px #f52a62;
+}
+
+/* ==========================================================================
+   Responsive Design
+   ========================================================================== */
+
+@media screen and (max-width: 782px) {
+	.cs-cta-content {
+		flex-direction: column;
+		text-align: center;
+	}
+
+	.cs-cta-icon {
+		margin: 0 auto;
+	}
+
+	.cs-regional-header {
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	.cs-regional-consents {
+		grid-template-columns: 1fr;
+	}
+
+	.cs-card .form-table th,
+	.cs-card .form-table td {
+		display: block;
+		width: 100%;
+		padding: 8px 0;
+	}
+
+	.cs-card .form-table th {
+		padding-bottom: 4px;
+	}
+
+	.cs-card .form-table td {
+		padding-top: 4px;
+	}
+}
+
+/* ==========================================================================
+   Tooltips
+   ========================================================================== */
+
+.cs-tooltip {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 16px;
+	height: 16px;
+	margin-left: 6px;
+	background: #646970;
+	color: #ffffff;
+	border-radius: 50%;
+	font-size: 11px;
+	font-weight: 600;
+	cursor: help;
+	vertical-align: middle;
+}
+
+.cs-tooltip:hover {
+	background: #2c3338;
+}
+
+.cs-tooltip-content {
+	position: absolute;
+	bottom: calc(100% + 8px);
+	left: 50%;
+	transform: translateX(-50%);
+	padding: 12px 16px;
+	background: #1d2327;
+	color: #ffffff;
+	border-radius: 6px;
+	font-size: 13px;
+	font-weight: 400;
+	line-height: 1.5;
+	white-space: normal;
+	width: 280px;
+	max-width: 90vw;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+	opacity: 0;
+	visibility: hidden;
+	transition: opacity 0.2s ease, visibility 0.2s ease;
+	z-index: 1000;
+	pointer-events: none;
+}
+
+.cs-tooltip:hover .cs-tooltip-content {
+	opacity: 1;
+	visibility: visible;
+}
+
+.cs-tooltip-content::after {
+	content: '';
+	position: absolute;
+	top: 100%;
+	left: 50%;
+	transform: translateX(-50%);
+	border: 6px solid transparent;
+	border-top-color: #1d2327;
+}
+
+.cs-tooltip-content strong {
+	color: #37b79f;
+	font-weight: 600;
+}
+
+/* ==========================================================================
+   Info Cards (General Tab)
+   ========================================================================== */
+
+.cs-info-cards-grid {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 16px;
+	margin-bottom: 0;
+}
+
+.cs-combined-column {
+	grid-column: span 2;
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+
+@media (max-width: 1400px) {
+	.cs-info-cards-grid {
+		grid-template-columns: repeat(2, 1fr);
+	}
+
+	.cs-combined-column {
+		grid-column: span 1;
+	}
+}
+
+@media (max-width: 768px) {
+	.cs-info-cards-grid {
+		grid-template-columns: 1fr;
+	}
+
+	.cs-combined-column {
+		grid-column: span 1;
+	}
+}
+
+.cs-info-card-box {
+	background: #ffffff;
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+	padding: 24px;
+	display: flex;
+	flex-direction: column;
+}
+
+.cs-info-card-box h3 {
+	margin: 0 0 16px 0;
+	font-size: 18px;
+	font-weight: 600;
+	color: #1d2327;
+}
+
+.cs-card-content {
+	flex: 1;
+}
+
+.cs-info-card-box p {
+	margin: 0 0 16px 0;
+	font-size: 13px;
+	line-height: 1.6;
+	color: #646970;
+}
+
+.cs-info-card-box p:last-child {
+	margin-bottom: 0;
+}
+
+/* Paragraphs without card-content wrapper still need flex: 1 */
+.cs-info-card-box > p {
+	flex: 1;
+}
+
+.cs-info-card-box a {
+	color: #37b79f;
+	text-decoration: none;
+	font-weight: 500;
+}
+
+.cs-info-card-box a:hover {
+	color: #2a9582;
+}
+
+.cs-info-card-box .button {
+	margin-top: 0;
+	font-size: 13px;
+	padding: 8px 16px;
+	height: auto;
+	align-self: flex-start;
+}
+
+/* Team card with gradient overlay */
+.cs-team-card {
+	position: relative;
+	overflow: hidden;
+	padding: 0;
+	min-height: 180px;
+	background: #2a9582;
+}
+
+.cs-team-background {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	background-image:
+		url('https://cdn.prod.website-files.com/678bb291a693e22c83d759b4/68c519afb26cbd692aa28496_vallonic__consent-studio__team-w-gradient__left-p-2000.png'),
+		url('https://cdn.prod.website-files.com/678bb291a693e22c83d759b4/68c51977a46d3d88bad3ecf6_vallonic__consent-studio__team-w-gradient__right.png');
+	background-size: cover;
+	background-position: center;
+}
+
+.cs-team-content {
+	position: relative;
+	z-index: 2;
+	padding: 24px;
+	color: #ffffff;
+}
+
+.cs-team-content h3 {
+	color: #ffffff;
+	margin: 0 0 16px 0;
+	font-size: 18px;
+}
+
+.cs-team-content h3 .cs-badge {
+	color: #ffffff;
+}
+
+.cs-team-content p {
+	color: rgba(255, 255, 255, 0.95);
+	margin: 0;
+	max-width: 450px;
+	font-size: 13px;
+	line-height: 1.6;
+}
+
+/* Card divider for combined cards */
+.cs-card-divider {
+	height: 1px;
+	background: #dcdcde;
+	margin: 24px 0;
+}
+
+/* Badge card - horizontal layout with badge image next to heading */
+.cs-badge-card-header {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	margin-bottom: 16px;
+}
+
+.cs-badge-card-header h3 {
+	margin: 0;
+	flex: 1;
+	font-size: 18px;
+}
+
+.cs-badge-image {
+	max-height: 36px;
+	width: auto;
+	flex-shrink: 0;
+}
+
+/* Features card */
+.cs-features-list {
+	margin: 0 0 16px 0;
+	padding: 0;
+	list-style: none;
+}
+
+.cs-features-list li {
+	margin-bottom: 8px;
+	display: flex;
+	align-items: flex-start;
+	gap: 8px;
+	color: #646970;
+	font-size: 13px;
+	line-height: 1.6;
+}
+
+.cs-features-list li .ph-check-circle {
+	color: #37b79f;
+	font-size: 16px;
+	flex-shrink: 0;
+	margin-top: 2px;
+}
+
+/* ==========================================================================
+   Accessibility
+   ========================================================================== */
+
+.cs-toggle:focus-within .cs-toggle-slider {
+	box-shadow: 0 0 0 3px rgba(55, 183, 159, 0.2);
+}
+
+button:focus-visible,
+a:focus-visible {
+	outline: 2px solid #37b79f;
+	outline-offset: 2px;
+}
+
+/* Success state (using yellow accent) */
+.cs-card.success {
+	border-left: 4px solid #ffbd4d;
+}
+
+/* Error state (using red accent) */
+.cs-regional-header .cs-remove-region {
+	color: #f52a62;
+	border-color: #f52a62;
+}
+
+.cs-regional-header .cs-remove-region:hover {
+	background: #f52a62;
+	color: #ffffff;
+	border-color: #f52a62;
+}
