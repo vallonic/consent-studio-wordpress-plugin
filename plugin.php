@@ -1,87 +1,111 @@
 <?php
-
 /**
- * Consent Studio for WordPress
+ * Consent Studio CMP - WordPress Plugin
+ *
+ * Professional WordPress plugin for Consent Studio CMP integration with
+ * configurable Google Consent Mode v2 settings and GTM integration.
+ *
+ * 🇳🇱 Built in the Netherlands
+ * 🇪🇺 100% European-owned infrastructure
+ *
+ * Questions? support@consent.studio
+ * Documentation: https://learn.consent.studio
  *
  * @author            Vallonic B.V.
- * @copyright         2024 Vallonic B.V.
- * @license           GNU-3.0-or-later
+ * @copyright         2025 Vallonic B.V.
+ * @license           Proprietary - All Rights Reserved
  *
  * @wordpress-plugin
  * Plugin Name:       Consent Studio CMP
  * Plugin URI:        https://consent.studio
- * Description:       Adds the Consent Studio CMP banner.js script to your WordPress website. Will offer more features in the future.
- * Version:           0.1.0
+ * Description:       European-owned Consent Management Platform with Google Consent Mode v2 integration. Configure consent banners, cookie categories, and compliance settings.
+ * Version:           1.0.0
  * Requires at least: 5.2
  * Requires PHP:      7.2
  * Author:            Vallonic B.V.
  * Author URI:        https://vallonic.com
- * Text Domain:       consent-studio
- * License:           GNU v3 or later
+ * Text Domain:       consent-studio-cmp
+ * License:           Proprietary
+ * License URI:       https://consent.studio/legal/licenses
  */
 
-namespace Vallonic\ConsentStudio;
+// Prevent direct access.
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 
 /**
- * Add the banner.js script to the <head> element of the website
+ * Plugin version constant
  */
-add_action('wp_head', function() 
-{
-    /** @var array */
-    $urlInfo = parse_url(get_bloginfo('url'));
+define( 'CONSENT_STUDIO_CMP_VERSION', '1.0.0' );
 
-    echo (<<<HTML
-        <script type="text/javascript" id="consent-studio-google-como">
-            /**
-                * Manual implementation of the Consent Studio CMP
-                * - Remember to replace the following placeholders: [YOUR DOMAIN HERE]
-                * - Remember to adjust the default consent signals if needed
-                */
+/**
+ * Plugin directory path
+ */
+define( 'CONSENT_STUDIO_CMP_DIR', plugin_dir_path( __FILE__ ) );
 
-            /** Initialize the dataLayer variable */
-            window.dataLayer = window.dataLayer || [];
+/**
+ * Plugin directory URL
+ */
+define( 'CONSENT_STUDIO_CMP_URL', plugin_dir_url( __FILE__ ) );
 
-            /** Define a short-hand function for writing to the dataLayer */
-            function gtag(){dataLayer.push(arguments);}
+/**
+ * Autoloader for plugin classes
+ *
+ * Automatically loads class files based on namespace and class name.
+ * Follows PSR-4 autoloading standard.
+ *
+ * @param string $class Full class name with namespace.
+ */
+spl_autoload_register(
+	function( $class ) {
+		// Project namespace prefix.
+		$prefix = 'ConsentStudio\\CMP\\';
 
-            if(window.location.hash ? window.location.hash == '#cs-scan' : false) 
-            {
-                /** Don't touch: set all consent signals to granted for the Consent Studio cookie scanner */
-                gtag("consent","default",{ad_storage:"granted",ad_user_data:"granted",ad_personalization:"granted",analytics_storage:"granted",functionality_storage:"granted",personalization_storage:"granted",security_storage:"granted",wait_for_update:500}); 
-            } 
-                else
-            {
-                /** 
-                * Set the default consent signals
-                * (You may edit these defaults)
-                */
-                gtag("consent", "default", { 
-                    ad_storage: "denied", 
-                    ad_user_data: "denied", 
-                    ad_personalization: "denied", 
-                    analytics_storage: "denied",
-                    functionality_storage: "granted",
-                    personalization_storage: "granted",
-                    security_storage: "granted", 
-                    wait_for_update: 500,
-                });
-            }
+		// Check if the class uses the namespace prefix.
+		$len = strlen( $prefix );
+		if ( strncmp( $prefix, $class, $len ) !== 0 ) {
+			return;
+		}
 
-            /** 
-                * Set a value for ads data redaction
-                * - More information: https://support.google.com/analytics/answer/13544947?hl=en
-                */
-            gtag("set", "ads_data_redaction", true);
+		// Get the relative class name.
+		$relative_class = substr( $class, $len );
 
-            /** Set the Consent Studio developer ID */
-            gtag("set", "developer_id.dZTlmZj", true);
-        </script>
-    HTML);
+		// Replace namespace separators with directory separators.
+		$relative_class = str_replace( '\\', '/', $relative_class );
 
-    /** 
-     * Add the Consent Studio banner.js script to the head element of WordPress. We have
-     * explicitly chosen not to use enqueue_script as we want our banner.js code to be loaded
-     * as early as possible.
-     */
-    echo('<script type="text/javascript" id="consent-studio-banner" src="https://consent.studio/' . $urlInfo['host'] . '/banner.js"></script>');
-}, 0);
+		// Convert class name to file name (class-{name}.php).
+		$parts     = explode( '/', $relative_class );
+		$class_name = array_pop( $parts );
+		$class_file = 'class-' . strtolower( str_replace( '_', '-', $class_name ) ) . '.php';
+
+		// Build the full file path.
+		if ( ! empty( $parts ) ) {
+			// Class is in a subdirectory.
+			$subdir = strtolower( implode( '/', $parts ) );
+			$file   = CONSENT_STUDIO_CMP_DIR . $subdir . '/' . $class_file;
+		} else {
+			// Class is in the includes directory.
+			$file = CONSENT_STUDIO_CMP_DIR . 'includes/' . $class_file;
+		}
+
+		// Include the file if it exists.
+		if ( file_exists( $file ) ) {
+			require_once $file;
+		}
+	}
+);
+
+/**
+ * Initialize the plugin
+ *
+ * Creates and returns the singleton instance of the main plugin class.
+ *
+ * @return ConsentStudio\CMP\Plugin
+ */
+function consent_studio_cmp() {
+	return ConsentStudio\CMP\Plugin::get_instance();
+}
+
+// Initialize the plugin.
+consent_studio_cmp();
