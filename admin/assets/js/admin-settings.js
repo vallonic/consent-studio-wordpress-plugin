@@ -128,7 +128,7 @@
 
 				// Validate GTM Container ID format if auto-inject is enabled
 				const gtmAutoInject = $('#gtm_auto_inject').is(':checked');
-				const gtmContainerId = $('#gtm_container_id').val().trim();
+				const gtmContainerId = ($('#gtm_container_id').val() || '').trim(); // Absent outside legacy mode.
 
 				if (gtmAutoInject && gtmContainerId) {
 					const gtmPattern = /^GTM-[A-Z0-9]+$/i;

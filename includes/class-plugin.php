@@ -28,7 +28,14 @@ class Plugin {
 	 *
 	 * @var string
 	 */
-	const VERSION = '1.0.0';
+	const VERSION = '2.0.0';
+
+	/**
+	 * Option holding the version whose upgrade step last ran
+	 *
+	 * @var string
+	 */
+	const VERSION_OPTION = 'consent_studio_cmp_version';
 
 	/**
 	 * Singleton instance
@@ -80,15 +87,67 @@ class Plugin {
 	 * Initialize plugin components
 	 */
 	private function init_components() {
+		// Load text domain for translations.
+		add_action( 'plugins_loaded', array( $this, 'load_textdomain' ) );
+
 		// Initialize script injector for frontend.
 		$this->script_injector = new Script_Injector();
 		$this->script_injector->init();
+
+		// Keep the installation snippet current (Snippet_Client).
+		add_action( Snippet_Client::CRON_HOOK, array( Snippet_Client::class, 'refresh' ) );
+		add_action( Snippet_Client::CRON_HOOK . '_once', array( Snippet_Client::class, 'refresh' ) );
+		add_action( 'init', array( $this, 'maybe_upgrade' ) );
+		add_action( 'init', array( Snippet_Client::class, 'ensure_scheduled' ) );
+
+		/*
+		 * Tell the WP Consent API that this plugin works with it, so it is
+		 * not listed as an unregistered plugin. The integration itself
+		 * (passing the visitor's choice to the API) is switched on in the
+		 * Consent Studio dashboard, under Integrations.
+		 */
+		add_filter( 'wp_consent_api_registered_' . plugin_basename( CONSENT_STUDIO_CMP_FILE ), '__return_true' );
 
 		// Initialize admin settings if in admin area.
 		if ( is_admin() ) {
 			$this->admin_settings = new Admin_Settings();
 			$this->admin_settings->init();
 		}
+	}
+
+	/**
+	 * Load plugin text domain for translations
+	 */
+	public function load_textdomain() {
+		load_plugin_textdomain(
+			'consent-studio-cmp',
+			false,
+			dirname( plugin_basename( $this->get_plugin_file() ) ) . '/languages'
+		);
+	}
+
+	/**
+	 * Run the upgrade step once per new version
+	 *
+	 * An update by upload (how 1.x was distributed) does not run the
+	 * activation hook, so this runs on the first request after the files
+	 * change. It only writes options and schedules a refresh: the fetch
+	 * itself runs from WP-Cron, never inside this request.
+	 */
+	public function maybe_upgrade() {
+		if ( get_option( self::VERSION_OPTION ) === self::VERSION ) {
+			return;
+		}
+
+		$stored = get_option( Settings_Manager::OPTION_NAME );
+
+		if ( is_array( $stored ) && ! isset( $stored['mode'] ) ) {
+			// Stores the mode Settings_Manager::get_settings() decided for 1.x settings.
+			Settings_Manager::update_settings( Settings_Manager::get_settings() );
+		}
+
+		update_option( self::VERSION_OPTION, self::VERSION );
+		Snippet_Client::refresh_soon();
 	}
 
 	/**
@@ -112,16 +171,15 @@ class Plugin {
 			Settings_Manager::update_settings( Settings_Manager::get_defaults() );
 		}
 
-		// Flush rewrite rules (if needed in future).
-		flush_rewrite_rules();
+		Snippet_Client::ensure_scheduled();
+		Snippet_Client::refresh_soon();
 	}
 
 	/**
 	 * Plugin deactivation callback
 	 */
 	public function deactivate() {
-		// Flush rewrite rules.
-		flush_rewrite_rules();
+		Snippet_Client::unschedule();
 
 		// Note: We don't delete settings on deactivation.
 		// Settings are only deleted via uninstall.php.

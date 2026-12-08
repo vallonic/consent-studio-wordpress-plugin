@@ -20,10 +20,22 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // Get current tab.
-$current_tab = isset( $_GET['tab'] ) ? sanitize_text_field( $_GET['tab'] ) : 'general';
+// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only display logic, no actions performed.
+$current_tab = isset( $_GET['tab'] ) ? sanitize_text_field( wp_unslash( $_GET['tab'] ) ) : 'general';
+
+$legacy         = 'legacy' === $settings['mode'];
+$snippet        = \ConsentStudio\CMP\Snippet_Client::stored();
+$snippet_status = \ConsentStudio\CMP\Snippet_Client::status();
+$domain         = \ConsentStudio\CMP\Snippet_Client::domain();
+
+if ( ! $legacy ) {
+	$current_tab = 'general';
+}
 
 // Display admin notices.
+// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only display of success/error message.
 if ( isset( $_GET['updated'] ) ) {
+	// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 	if ( 'true' === $_GET['updated'] ) {
 		?>
 		<div class="cs-notification cs-notification-success">
@@ -43,11 +55,7 @@ if ( isset( $_GET['updated'] ) ) {
 <div class="wrap consent-studio-cmp-settings">
 	<div class="cs-settings-header">
 		<div class="cs-title-section">
-			<h1>
-				<img src="https://cdn.prod.website-files.com/678bb291a693e22c83d759b4/678bb291a693e22c83d75a02_consent-studio__logo__horizontal__color.svg"
-				     alt="Consent Studio"
-				     style="height: 48px; width: auto;">
-			</h1>
+			<h1><?php esc_html_e( 'Consent Studio CMP', 'consent-studio-cmp' ); ?></h1>
 		</div>
 
 		<!-- Tabs Navigation -->
@@ -57,6 +65,7 @@ if ( isset( $_GET['updated'] ) ) {
 			   <?php echo 'general' === $current_tab ? 'aria-current="true"' : ''; ?>>
 				<?php esc_html_e( 'General', 'consent-studio-cmp' ); ?>
 			</a>
+			<?php if ( $legacy ) : ?>
 			<a href="?page=<?php echo esc_attr( \ConsentStudio\CMP\Admin\Admin_Settings::PAGE_SLUG ); ?>&tab=google-consent-mode"
 			   class="cs-tab <?php echo 'google-consent-mode' === $current_tab ? 'active' : ''; ?>"
 			   <?php echo 'google-consent-mode' === $current_tab ? 'aria-current="true"' : ''; ?>>
@@ -67,6 +76,7 @@ if ( isset( $_GET['updated'] ) ) {
 			   <?php echo 'gtm' === $current_tab ? 'aria-current="true"' : ''; ?>>
 				<?php esc_html_e( 'GTM Integration', 'consent-studio-cmp' ); ?>
 			</a>
+			<?php endif; ?>
 			<a href="https://consent.studio/app" target="_blank" rel="noopener noreferrer" class="cs-tab cs-tab-external">
 				<?php esc_html_e( 'Open Dashboard', 'consent-studio-cmp' ); ?>
 				<i class="ph ph-arrow-square-out" style="margin-left: 4px; font-size: 14px; vertical-align: middle;"></i>
@@ -99,32 +109,115 @@ if ( isset( $_GET['updated'] ) ) {
 					</div>
 				</div>
 
-				<!-- General Settings Card -->
+				<!-- Installation Card -->
 				<div class="cs-card">
-					<h2><?php esc_html_e( 'General Settings', 'consent-studio-cmp' ); ?></h2>
+					<h2><?php esc_html_e( 'Installation', 'consent-studio-cmp' ); ?></h2>
+
+					<?php if ( $legacy ) : ?>
+						<div class="cs-info-card">
+							<i class="ph ph-warning" style="font-size: 20px; color: #d97706; flex-shrink: 0; margin-top: 2px;"></i>
+							<div>
+								<p><?php esc_html_e( 'This site still uses the Google Consent Mode and Google Tag Manager settings from this plugin (the Google Consent Mode and GTM Integration tabs). With the dashboard settings, the plugin loads exactly what the installation guide in your Consent Studio dashboard shows for this domain, including IAB TCF and Launcher.', 'consent-studio-cmp' ); ?></p>
+								<p><?php esc_html_e( 'Before you switch: set the same Google Tag Manager container and consent settings in the installation guide in your dashboard. Settings that exist only in this plugin stop applying.', 'consent-studio-cmp' ); ?></p>
+								<p><?php submit_button( __( 'Switch to dashboard settings', 'consent-studio-cmp' ), 'secondary', 'consent_studio_cmp_use_dashboard', false ); ?></p>
+							</div>
+						</div>
+					<?php endif; ?>
 
 					<table class="form-table" role="presentation">
+						<?php if ( ! $legacy ) : ?>
+							<tr>
+								<th scope="row"><?php esc_html_e( 'Status', 'consent-studio-cmp' ); ?></th>
+								<td>
+									<?php if ( $snippet ) : ?>
+										<p>
+											<?php
+											if ( 'launcher' === $snippet['target'] ) {
+												esc_html_e( 'Loads Launcher (consent banner and tags).', 'consent-studio-cmp' );
+											} else {
+												esc_html_e( 'Loads the consent banner.', 'consent-studio-cmp' );
+											}
+											echo ' ';
+											if ( false !== strpos( $snippet['html'], '__tcfapi' ) ) {
+												esc_html_e( 'IAB TCF is on: the IAB script runs first.', 'consent-studio-cmp' );
+											}
+											?>
+										</p>
+										<p class="description">
+											<?php
+											printf(
+												/* translators: %s: time since the last update, e.g. "5 mins" */
+												esc_html__( 'Installation code from your dashboard, updated %s ago. It updates by itself twice a day.', 'consent-studio-cmp' ),
+												esc_html( human_time_diff( (int) $snippet['fetched_at'] ) )
+											);
+											?>
+										</p>
+									<?php else : ?>
+										<p><?php esc_html_e( 'Not loaded from your dashboard yet. Until then the plugin loads the consent banner with the standard Google Consent Mode defaults.', 'consent-studio-cmp' ); ?></p>
+									<?php endif; ?>
+
+									<?php
+									$status_result = isset( $snippet_status['result'] ) ? $snippet_status['result'] : '';
+									$status_text   = '';
+
+									if ( 'unknown_domain' === $status_result ) {
+										/* translators: %s: domain name */
+										$status_text = sprintf( __( 'Consent Studio does not know %s. Add this domain in your dashboard, or enter the domain you registered below.', 'consent-studio-cmp' ), $domain );
+									} elseif ( 'request_failed' === $status_result || 'invalid_response' === $status_result ) {
+										$status_text = __( 'The last update from Consent Studio failed. The plugin keeps using the code it had and tries again later.', 'consent-studio-cmp' );
+									} elseif ( 'no_domain' === $status_result ) {
+										$status_text = __( 'This site has no domain to look up. Enter the domain you registered below.', 'consent-studio-cmp' );
+									}
+
+									if ( '' !== $status_text ) :
+										?>
+										<p class="description" style="color: #b32d2e;"><?php echo esc_html( $status_text ); ?></p>
+									<?php endif; ?>
+
+									<p>
+										<?php submit_button( __( 'Refresh now', 'consent-studio-cmp' ), 'secondary', 'consent_studio_cmp_refresh', false ); ?>
+										<a href="https://consent.studio/app" target="_blank" rel="noopener noreferrer" class="button button-link">
+											<?php esc_html_e( 'Change it in the installation guide in your dashboard', 'consent-studio-cmp' ); ?>
+										</a>
+									</p>
+								</td>
+							</tr>
+						<?php endif; ?>
+
 						<tr>
 							<th scope="row">
-								<label for="debug">
-									<?php esc_html_e( 'Debug Mode', 'consent-studio-cmp' ); ?>
+								<label for="domain">
+									<?php esc_html_e( 'Consent Studio domain', 'consent-studio-cmp' ); ?>
 									<span class="cs-tooltip">?
 										<span class="cs-tooltip-content">
-											<?php esc_html_e( 'Enable this to log consent events to the browser console. Recommended for development and troubleshooting. Turn off in production.', 'consent-studio-cmp' ); ?>
+											<?php esc_html_e( 'Leave empty to use this site\'s own domain. Fill it in when this site runs under another domain than the one registered in Consent Studio, such as a staging site.', 'consent-studio-cmp' ); ?>
 										</span>
 									</span>
 								</label>
 							</th>
 							<td>
-								<label class="cs-toggle">
-									<input type="checkbox" name="debug" id="debug" value="1" <?php checked( $settings['debug'] ); ?>>
-									<span class="cs-toggle-slider"></span>
-								</label>
-								<p class="description">
-									<?php esc_html_e( 'Enable debug mode to log consent events to the browser console. Useful for development and troubleshooting.', 'consent-studio-cmp' ); ?>
-								</p>
+								<input type="text" name="domain" id="domain" class="regular-text"
+								       value="<?php echo esc_attr( $settings['domain'] ); ?>"
+								       placeholder="<?php echo esc_attr( (string) wp_parse_url( home_url(), PHP_URL_HOST ) ); ?>">
 							</td>
 						</tr>
+
+						<?php if ( $legacy ) : ?>
+							<tr>
+								<th scope="row">
+									<label for="debug"><?php esc_html_e( 'Debug Mode', 'consent-studio-cmp' ); ?></label>
+								</th>
+								<td>
+									<label class="cs-toggle">
+										<input type="checkbox" name="debug" id="debug" value="1" <?php checked( $settings['debug'] ); ?>>
+										<span class="cs-toggle-slider"></span>
+									</label>
+									<p class="description">
+										<?php esc_html_e( 'Enable debug mode to log consent events to the browser console. Useful for development and troubleshooting.', 'consent-studio-cmp' ); ?>
+									</p>
+								</td>
+							</tr>
+						<?php endif; ?>
 					</table>
 				</div>
 
@@ -152,9 +245,6 @@ if ( isset( $_GET['updated'] ) ) {
 					<div class="cs-info-card-box cs-badge-card">
 						<div class="cs-badge-card-header">
 							<h3><?php esc_html_e( '100% European Infrastructure', 'consent-studio-cmp' ); ?></h3>
-							<img src="https://cdn.prod.website-files.com/678bb291a693e22c83d759b4/678bb291a693e22c83d75a5c_consent-studio__certifications-2.png"
-							     alt="European Certifications"
-							     class="cs-badge-image">
 						</div>
 						<p><?php esc_html_e( 'All data is stored and processed within the European Union, ensuring full GDPR compliance.', 'consent-studio-cmp' ); ?></p>
 
@@ -189,6 +279,7 @@ if ( isset( $_GET['updated'] ) ) {
 
 			</div>
 
+			<?php if ( $legacy ) : ?>
 			<!-- Google Consent Mode Tab -->
 			<div class="cs-tab-pane <?php echo 'google-consent-mode' === $current_tab ? 'active' : ''; ?>" id="tab-google-consent-mode">
 				<div class="cs-card">
@@ -370,7 +461,10 @@ if ( isset( $_GET['updated'] ) ) {
 												<?php echo esc_html( $label ); ?>
 												<span class="cs-tooltip">?
 													<span class="cs-tooltip-content">
-														<strong><?php printf( esc_html__( 'Recommended: %s', 'consent-studio-cmp' ), esc_html( $tooltip['recommendation'] ) ); ?></strong><br>
+														<strong><?php
+															/* translators: %s: recommended default value for the consent setting */
+															printf( esc_html__( 'Recommended: %s', 'consent-studio-cmp' ), esc_html( $tooltip['recommendation'] ) );
+														?></strong><br>
 														<?php echo esc_html( $tooltip['description'] ); ?>
 													</span>
 												</span>
@@ -461,7 +555,7 @@ if ( isset( $_GET['updated'] ) ) {
 					<i class="ph ph-info" style="font-size: 20px; color: #37b79f; flex-shrink: 0; margin-top: 2px;"></i>
 					<div>
 						<p>
-							<?php esc_html_e( 'If you already use another plugin to load Google Tag Manager, you can skip this tab. Examples of plugins that can load GTM include Google Site Kit for WordPress.', 'consent-studio-cmp' ); ?>
+							<?php esc_html_e( 'If you already use another plugin to load Google Tag Manager, you can skip this tab. Examples of plugins that can load GTM include Google Site Kit.', 'consent-studio-cmp' ); ?>
 						</p>
 					</div>
 				</div>
@@ -517,6 +611,8 @@ if ( isset( $_GET['updated'] ) ) {
 				</div>
 			</div>
 
+			<?php endif; ?>
+
 		</div>
 
 		<!-- Save Button -->
@@ -526,6 +622,7 @@ if ( isset( $_GET['updated'] ) ) {
 	</form>
 </div>
 
+<?php if ( $legacy ) : ?>
 <!-- Regional Item Template (hidden) -->
 <template id="regional-item-template">
 	<div class="cs-regional-item">
@@ -549,3 +646,4 @@ if ( isset( $_GET['updated'] ) ) {
 		</div>
 	</div>
 </template>
+<?php endif; ?>

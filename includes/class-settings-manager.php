@@ -34,6 +34,8 @@ class Settings_Manager {
 	 * @var array
 	 */
 	private static $defaults = array(
+		'mode'                 => 'dashboard',
+		'domain'               => '',
 		'debug'                => true,
 		'google_consent_mode'  => array(
 			'enabled'            => true,
@@ -64,7 +66,55 @@ class Settings_Manager {
 	 */
 	public static function get_settings() {
 		$settings = get_option( self::OPTION_NAME, array() );
+
+		if ( ! is_array( $settings ) ) {
+			$settings = array();
+		}
+
+		/*
+		 * Settings saved by 1.x carry no mode. Decide it here, on every read,
+		 * until Plugin::maybe_upgrade() stores it, so a site that was updated
+		 * by upload and has not opened wp-admin since still gets the right
+		 * output on its very first page view.
+		 */
+		if ( ! empty( $settings ) && ! isset( $settings['mode'] ) ) {
+			$settings['mode'] = self::is_customised_1x( $settings ) ? 'legacy' : 'dashboard';
+		}
+
 		return wp_parse_args( $settings, self::$defaults );
+	}
+
+	/**
+	 * Whether settings saved by 1.x differ from the 1.x defaults in anything
+	 * the dashboard now decides (Google Consent Mode, GTM).
+	 *
+	 * Such a site keeps printing its own 1.x output ("legacy" mode) until an
+	 * administrator switches over, so regional defaults or a GTM container
+	 * set in the plugin never disappear on update. Debug mode is left out on
+	 * purpose: it is not worth keeping a site on a copy of the snippet for.
+	 *
+	 * @param array $settings Stored settings.
+	 * @return bool
+	 */
+	public static function is_customised_1x( $settings ) {
+		foreach ( array( 'google_consent_mode', 'gtm' ) as $key ) {
+			if ( isset( $settings[ $key ] ) && $settings[ $key ] != self::$defaults[ $key ] ) { // phpcs:ignore Universal.Operators.StrictComparisons.LooseNotEqual -- key order may differ, values may not.
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	/**
+	 * Whether the plugin prints the snippet fetched from Consent Studio
+	 * (dashboard mode) rather than its own 1.x output (legacy mode).
+	 *
+	 * @return bool
+	 */
+	public static function uses_dashboard() {
+		$settings = self::get_settings();
+		return 'legacy' !== $settings['mode'];
 	}
 
 	/**
@@ -132,6 +182,9 @@ class Settings_Manager {
 	 */
 	private static function sanitize_settings( $settings ) {
 		$clean = array();
+
+		$clean['mode']   = ( isset( $settings['mode'] ) && 'legacy' === $settings['mode'] ) ? 'legacy' : 'dashboard';
+		$clean['domain'] = self::sanitize_domain( $settings['domain'] ?? '' );
 
 		// Sanitize debug mode.
 		$clean['debug'] = isset( $settings['debug'] ) ? rest_sanitize_boolean( $settings['debug'] ) : false;
@@ -274,6 +327,35 @@ class Settings_Manager {
 		}
 
 		return false;
+	}
+
+	/**
+	 * Sanitize the Consent Studio domain override
+	 *
+	 * Accepts a bare host or a URL and keeps only the lowercase host. Empty
+	 * means "this site's own host" (home_url()).
+	 *
+	 * @param string $domain Domain or URL.
+	 * @return string Host or empty string
+	 */
+	public static function sanitize_domain( $domain ) {
+		$domain = strtolower( trim( sanitize_text_field( (string) $domain ) ) );
+
+		if ( '' === $domain ) {
+			return '';
+		}
+
+		if ( false === strpos( $domain, '://' ) ) {
+			$domain = 'https://' . $domain;
+		}
+
+		$host = wp_parse_url( $domain, PHP_URL_HOST );
+
+		if ( ! is_string( $host ) || ! preg_match( '/^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$/', $host ) ) {
+			return '';
+		}
+
+		return $host;
 	}
 
 	/**
