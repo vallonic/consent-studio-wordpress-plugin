@@ -87,14 +87,14 @@ class Admin_Settings {
 		// Enqueue Phosphor Icons (web font - regular and fill).
 		wp_enqueue_style(
 			'phosphor-icons-regular',
-			'https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css',
+			$plugin_url . 'admin/assets/fonts/phosphor/phosphor-regular.css',
 			array(),
 			'2.1.1'
 		);
 
 		wp_enqueue_style(
 			'phosphor-icons-fill',
-			'https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css',
+			$plugin_url . 'admin/assets/fonts/phosphor/phosphor-fill.css',
 			array(),
 			'2.1.1'
 		);

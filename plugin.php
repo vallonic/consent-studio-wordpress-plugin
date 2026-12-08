@@ -1,8 +1,8 @@
 <?php
 /**
- * Consent Studio CMP - WordPress Plugin
+ * Consent Studio CMP
  *
- * Professional WordPress plugin for Consent Studio CMP integration with
+ * The official plugin for Consent Studio CMP integration with
  * configurable Google Consent Mode v2 settings and GTM integration.
  *
  * 🇳🇱 Built in the Netherlands
@@ -13,7 +13,7 @@
  *
  * @author            Vallonic B.V.
  * @copyright         2025 Vallonic B.V.
- * @license           Proprietary - All Rights Reserved
+ * @license           GPL-2.0-or-later
  *
  * @wordpress-plugin
  * Plugin Name:       Consent Studio CMP
@@ -25,8 +25,8 @@
  * Author:            Vallonic B.V.
  * Author URI:        https://vallonic.com
  * Text Domain:       consent-studio-cmp
- * License:           Proprietary
- * License URI:       https://consent.studio/legal/licenses
+ * License:           GPL-2.0-or-later
+ * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  */
 
 // Prevent direct access.

@@ -1,8 +1,8 @@
-# Consent Studio CMP for WordPress
+# Consent Studio CMP
 
 🇳🇱 Built in the Netherlands | 🇪🇺 100% European-owned infrastructure
 
-Professional WordPress plugin for [Consent Studio CMP](https://consent.studio) - a Certified CMP Partner with Google.
+Professional plugin for [Consent Studio CMP](https://consent.studio) - a Certified CMP Partner with Google.
 
 ## Features
 
@@ -157,15 +157,15 @@ For more detailed documentation, visit:
 
 ## License
 
-Copyright © 2025 Vallonic B.V. All Rights Reserved.
+This plugin is licensed under the GPL-2.0-or-later license.
 
-This plugin is proprietary software. You may use this plugin only with an active Consent Studio subscription. You may NOT:
-- Redistribute this plugin
-- Modify or create derivative works
-- Use this plugin without an active subscription
-- Remove or alter this license notice
+Copyright © 2025 Vallonic B.V.
 
-For more information, visit [consent.studio/license](https://consent.studio/legal/licenses)
+This program is free software; you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation; either version 2 of the License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License along with this program. If not, see [https://www.gnu.org/licenses/gpl-2.0.html](https://www.gnu.org/licenses/gpl-2.0.html)
 
 ## Terms and Conditions
 
