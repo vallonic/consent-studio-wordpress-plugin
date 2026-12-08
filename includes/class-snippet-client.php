@@ -59,7 +59,7 @@ class Snippet_Client {
 	 *
 	 * @var string
 	 */
-	const ENDPOINT = 'https://consent.studio/%s/install.json';
+	const ENDPOINT = 'https://consent.studio/api/v1/public/site/%s/install.json';
 
 	/**
 	 * Response shape version this plugin understands.

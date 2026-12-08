@@ -93,7 +93,7 @@ Nothing changes on your site. If you changed those settings, the plugin keeps us
 
 This plugin relies on the Consent Studio service, operated by Vallonic B.V. in the Netherlands.
 
-* **Installation code.** On activation, on update, when you save the settings, when you press Refresh now, and twice a day, your WordPress server requests `https://consent.studio/{your-domain}/install.json`. The request contains only your domain. The answer is the installation code for that domain, which the plugin stores and prints in your pages' head.
+* **Installation code.** On activation, on update, when you save the settings, when you press Refresh now, and twice a day, your WordPress server requests `https://consent.studio/api/v1/public/site/{your-domain}/install.json`. The request contains only your domain. The answer is the installation code for that domain, which the plugin stores and prints in your pages' head.
 * **Consent banner.** The installation code loads the consent banner (or Launcher) from consent.studio in your visitors' browsers. Visitors' consent choices are sent to Consent Studio to keep a record of consent for you.
 
 Terms: [consent.studio/terms](https://consent.studio/terms). Privacy policy: [consent.studio/privacy](https://consent.studio/privacy).
