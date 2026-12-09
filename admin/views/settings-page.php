@@ -19,6 +19,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+// phpcs:disable WordPress.WP.GlobalVariablesOverride.Prohibited -- Included from Admin_Settings::render_settings_page(), so these variables are local to that method.
+
 // Get current tab.
 // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only display logic, no actions performed.
 $current_tab = isset( $_GET['tab'] ) ? sanitize_text_field( wp_unslash( $_GET['tab'] ) ) : 'general';

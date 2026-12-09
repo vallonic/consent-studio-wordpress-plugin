@@ -44,8 +44,8 @@ if ( is_multisite() ) {
 	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Uninstall routine, acceptable for cleanup.
 	$blog_ids = $wpdb->get_col( "SELECT blog_id FROM {$wpdb->blogs}" );
 
-	foreach ( $blog_ids as $blog_id ) {
-		switch_to_blog( $blog_id );
+	foreach ( $blog_ids as $consent_studio_blog_id ) {
+		switch_to_blog( $consent_studio_blog_id );
 
 		delete_option( 'consent_studio_cmp_settings' );
 		delete_option( 'consent_studio_cmp_snippet' );

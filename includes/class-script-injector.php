@@ -142,8 +142,7 @@ class Script_Injector {
     ***********************************************/
 
    /** Configuration */
-   /* phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- json_encode_config() returns JSON-safe string. */
-   window.bakery = window.bakery || <?php echo $this->json_encode_config( $config ); ?>;
+   window.bakery = window.bakery || <?php echo $this->json_encode_config( $config ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON from wp_json_encode() with JSON_HEX_TAG, safe inside a script element. ?>;
 
    /** Consent Studio Implementation */
    (function(m,a,r,t,i,n){var g=window.bakery.googleConsentMode;
@@ -170,10 +169,10 @@ if(window.bakery._loaded)return;window.bakery._loaded=1;n=document.createElement
 	 * @return string JSON string
 	 */
 	private function json_encode_config( $config ) {
-		// Use JSON_PRETTY_PRINT for readability, JSON_UNESCAPED_SLASHES for cleaner URLs.
+		// JSON_HEX_TAG keeps a "</script>" in a setting from closing the script element.
 		$json = wp_json_encode(
 			$config,
-			JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES
+			JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG
 		);
 
 		// Indent the JSON to match the script indentation (3 spaces).

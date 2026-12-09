@@ -2,13 +2,13 @@
 Contributors: vallonic
 Tags: consent, gdpr, cookie, privacy, compliance
 Requires at least: 5.2
-Tested up to: 6.7
+Tested up to: 7.1
 Requires PHP: 7.2
 Stable tag: 2.0.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-European-owned Consent Management Platform with Google Consent Mode v2 integration. Configure consent banners, cookie categories, and compliance settings.
+Adds the Consent Studio consent banner (or Launcher) to your WordPress site, exactly as the installation guide in your dashboard sets it up.
 
 == Description ==
 
@@ -16,14 +16,13 @@ Consent Studio CMP is a professional WordPress plugin for integrating your websi
 
 = Key Features =
 
-* **Follows your dashboard** - Loads exactly the installation code your Consent Studio dashboard shows for this domain, including IAB TCF and Launcher
-* **Google Consent Mode v2** - Full support for Google's latest consent framework
-* **GTM Integration** - Seamless Google Tag Manager integration
+* **Follows your dashboard** - Loads exactly the installation code your Consent Studio dashboard shows for this domain, including IAB TCF and Launcher. Change a setting in the dashboard and the plugin picks it up, no plugin update needed
+* **Loads first** - The installation code is placed at the top of the head, before Site Kit and most other plugins
+* **Google Consent Mode v2** - The installation code sets the Google Consent Mode defaults before your Google tags load, and can load your Google Tag Manager container
+* **WP Consent API** - Registers with the WP Consent API
 * **European Infrastructure** - All data stored and processed within the EU
-* **Debug Mode** - Easy troubleshooting with browser console logging
-* **Regional Defaults** - Configure different consent defaults by region
 * **Professional Support** - Dedicated European team
-* **Cookie scanner** - Automatically check your website for cookies and similar tracking technologies, without spikes in GA4
+* **Monitoring** - Scan the pages you choose for cookies and similar tracking technologies, without spikes in GA4
 
 = Why Consent Studio? =
 
@@ -44,15 +43,15 @@ An active Consent Studio subscription is required to use this plugin. Visit [con
 
 1. Sign up at [consent.studio](https://consent.studio)
 2. Register the domain for which the use of Consent Studio is intended
-2. Install and activate this WordPress plugin
-3. Answer the questions in the installation guide in your dashboard; the plugin picks up the result by itself
-4. Customize your consent banner behaviour, styling and more in the Consent Studio dashboard
+3. Install and activate this WordPress plugin
+4. Answer the questions in the installation guide in your dashboard; the plugin picks up the result by itself
+5. Customize your consent banner behaviour, styling and more in the Consent Studio dashboard
 
 == Installation ==
 
-1. Upload the plugin files to the `/wp-content/plugins/consent-studio-wordpress-plugin` directory, or install the plugin through the WordPress plugins screen directly.
+1. Upload the plugin files to the `/wp-content/plugins/consent-studio-cmp` directory, or install the plugin through the WordPress plugins screen directly.
 2. Activate the plugin through the 'Plugins' screen in WordPress.
-3. Navigate to Settings > Consent Studio to configure the plugin.
+3. Navigate to Settings > Consent Studio to check that the installation code was loaded. Use the Consent Studio domain setting only when this site runs under another domain than the one registered (such as staging).
 4. Visit [consent.studio](https://consent.studio) to customize your consent banner and manage your settings.
 
 == Frequently Asked Questions ==
@@ -67,7 +66,7 @@ All data is stored and processed within the European Union on European-owned inf
 
 = Is Google Consent Mode v2 supported? =
 
-Yes! The plugin includes full support for Google Consent Mode v2, including regional defaults and advanced configuration options.
+Yes. The installation code from your dashboard sets the Google Consent Mode v2 defaults before your Google tags load.
 
 = Can I customize the consent banner? =
 
@@ -75,7 +74,7 @@ Yes, you can fully customize your consent banner appearance, behavior, and trans
 
 = Does this work with Google Tag Manager? =
 
-Yes, the plugin includes built-in GTM integration. You can configure your GTM container ID in the plugin settings.
+Yes. Add your Google Tag Manager container in the installation guide in your dashboard and the plugin loads it with the installation code.
 
 = How do I get support? =
 
@@ -96,14 +95,7 @@ This plugin relies on the Consent Studio service, operated by Vallonic B.V. in t
 * **Installation code.** On activation, on update, when you save the settings, when you press Refresh now, and twice a day, your WordPress server requests `https://consent.studio/api/v1/public/site/{your-domain}/install.json`. The request contains only your domain. The answer is the installation code for that domain, which the plugin stores and prints in your pages' head.
 * **Consent banner.** The installation code loads the consent banner (or Launcher) from consent.studio in your visitors' browsers. Visitors' consent choices are sent to Consent Studio to keep a record of consent for you.
 
-Terms: [consent.studio/terms](https://consent.studio/terms). Privacy policy: [consent.studio/privacy](https://consent.studio/privacy).
-
-== Screenshots ==
-
-1. General settings page with debug mode options
-2. Google Consent Mode v2 configuration
-3. GTM integration settings
-4. Consent banner example
+Terms: [consent.studio/legal/terms](https://consent.studio/legal/terms). Privacy policy: [consent.studio/legal/privacy](https://consent.studio/legal/privacy).
 
 == Changelog ==
 
@@ -115,7 +107,7 @@ Terms: [consent.studio/terms](https://consent.studio/terms). Privacy policy: [co
 * Sites with their own Google Consent Mode or GTM settings from version 1 keep them until they switch
 * Fixed the consent banner not loading when Google Consent Mode was switched off in the plugin
 * Registers with the WP Consent API
-* Admin images are now bundled with the plugin
+* Admin images and icons are now bundled with the plugin
 
 = 1.0.0 =
 * Initial release
@@ -133,8 +125,12 @@ Loads the installation code from your Consent Studio dashboard, with IAB TCF and
 = 1.0.0 =
 Initial release of Consent Studio CMP plugin.
 
+== Third-party code ==
+
+The settings page uses Phosphor Icons (https://phosphoricons.com), MIT licence, bundled with the plugin.
+
 == Privacy Policy ==
 
 This plugin connects to the Consent Studio service (consent.studio) to load and display consent banners. When users interact with the consent banner, their consent choices are stored locally in their browser and may be transmitted to the Consent Studio service for statistics and compliance purposes.
 
-For more information, please review our privacy policy at [consent.studio/privacy](https://consent.studio/privacy).
+For more information, please review our privacy policy at [consent.studio/legal/privacy](https://consent.studio/legal/privacy).

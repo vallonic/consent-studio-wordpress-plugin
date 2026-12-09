@@ -185,7 +185,7 @@ class Admin_Settings {
 		$result   = true;
 
 		if ( 'consent_studio_cmp_save' === $action ) {
-			$settings['domain'] = isset( $_POST['domain'] ) ? Settings_Manager::sanitize_domain( wp_unslash( $_POST['domain'] ) ) : '';
+			$settings['domain'] = isset( $_POST['domain'] ) ? Settings_Manager::sanitize_domain( sanitize_text_field( wp_unslash( $_POST['domain'] ) ) ) : '';
 
 			if ( 'legacy' === $settings['mode'] ) {
 				$settings = array_merge( $settings, $this->legacy_settings_from_post() );
@@ -270,7 +270,7 @@ class Admin_Settings {
 
 		$regional = array();
 
-		// phpcs:ignore WordPress.Security.NonceVerification.Missing
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Each field is sanitized below.
 		$regional_defaults_raw = wp_unslash( $_POST['regional_defaults'] );
 
 		foreach ( $regional_defaults_raw as $index => $region_data ) {

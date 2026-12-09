@@ -14,10 +14,8 @@ This directory contains assets for the WordPress.org plugin directory listing.
 
 ### Screenshots
 Place screenshots in the root plugin directory with filenames:
-- `screenshot-1.png` - General settings page
-- `screenshot-2.png` - Google Consent Mode configuration
-- `screenshot-3.png` - GTM integration
-- `screenshot-4.png` - Consent banner example
+- `screenshot-1.png` - Settings page with the installation status
+- `screenshot-2.png` - Consent banner example
 
 ## Image Specifications
 
