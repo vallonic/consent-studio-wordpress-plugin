@@ -1,179 +1,50 @@
-# Consent Studio CMP for WordPress
+# Consent Studio CMP
 
 🇳🇱 Built in the Netherlands | 🇪🇺 100% European-owned infrastructure
 
-Professional WordPress plugin for [Consent Studio CMP](https://consent.studio) - a Certified CMP Partner with Google.
+WordPress plugin for [Consent Studio](https://consent.studio), a Google Certified CMP Partner. It adds the Consent Studio consent banner (or Launcher) to a WordPress site, exactly as the installation guide in the Consent Studio dashboard sets it up.
 
-## Features
+## How it works
 
-### ✅ Complete WordPress Integration
-- **Google Consent Mode v2** - Full configuration through WordPress admin
-- **Regional Consent Defaults** - Override consent states for specific countries
-- **GTM Integration** - Optional auto-injection of Google Tag Manager
-- **Clean Admin Interface** - Modern, WordPress-native settings page
-- **Early Script Loading** - Loads before Site Kit and most other plugins (priority -999999)
-- **Permission-Based Access** - Settings page protected by `manage_options` capability
+Since 2.0 the plugin does not build the installation code itself. It fetches the code the dashboard's installation guide shows for the domain, so IAB TCF, Launcher, Google Consent Mode and Google Tag Manager follow the dashboard without a plugin update.
 
-### ✅ Google Consent Mode Configuration
-Configure all Google Consent Mode v2 settings directly in WordPress:
-- Enable/disable Google Consent Mode
-- Wait for update time (milliseconds)
-- Ads data redaction
-- URL passthrough
-- All 7 consent states:
-  - ad_storage
-  - ad_user_data
-  - ad_personalization
-  - analytics_storage
-  - functionality_storage
-  - personalization_storage
-  - security_storage
+- **Endpoint:** `https://consent.studio/api/v1/public/site/{domain}/install.json` (public, cached at the edge). The response carries `version`, `target` (`web_cmp` or `launcher`) and `html`.
+- **When:** on activation, on update, when the settings are saved, from the **Refresh now** button, and twice a day by WP-Cron. Never while a visitor's page is being built.
+- **Storage:** the last good copy is kept in the `consent_studio_cmp_snippet` option. A failed fetch keeps it; with none stored yet, the plugin prints a built-in loader so the banner still appears.
+- **Output:** printed at `wp_head` priority `-999999`, before Site Kit and nearly all other plugins.
+- **Domain:** this site's host by default. The optional **Consent Studio domain** setting covers staging sites and multisite subdomains that run under another domain than the one registered.
+- **WP Consent API:** the plugin registers itself with it.
 
-### ✅ Regional Defaults
-Override global consent defaults for specific regions using ISO 3166-1 alpha-2 country codes (e.g., US, CA, GB).
+### Upgrading from 1.x
 
-### ✅ Developer Features
-- **Cookie Scanner Bypass** - Automatically enabled for `#cs-scan` hash
-- **Debug Mode** - Console logging for development and troubleshooting
-- **Professional Code Structure** - OOP design with PSR-4 autoloading
-- **WordPress Coding Standards** - Clean, maintainable codebase
+Sites that changed the Google Consent Mode or GTM settings in 1.x keep them (legacy mode) and see a notice asking them to move those settings to the dashboard and then press **Switch to dashboard settings**. Sites on the 1.x defaults switch to the dashboard's code straight away.
 
 ## Installation
 
-1. Upload the `consent-studio-cmp` folder to `/wp-content/plugins/`
-2. Activate the plugin through the 'Plugins' menu in WordPress
-3. Go to Settings → Consent Studio to configure
+1. Register the domain at [consent.studio](https://consent.studio) and answer the questions in its installation guide.
+2. Upload the `consent-studio-cmp` folder to `/wp-content/plugins/` and activate the plugin.
+3. Check **Settings → Consent Studio**: it shows the domain, whether the consent banner or Launcher is loaded, and when the code was last fetched.
 
-## Configuration
+## Development
 
-### Getting Started
-
-1. **Subscribe to Consent Studio** - An active subscription is required at [consent.studio](https://consent.studio)
-2. **Configure Your Banner** - Manage consent banners and cookie categories at [consent.studio/app](https://consent.studio/app)
-3. **Configure WordPress Settings** - Go to Settings → Consent Studio in your WordPress admin
-
-### Settings
-
-#### General Tab
-- **Debug Mode** - Enable console logging for development
-
-#### Google Consent Mode Tab
-- **Enable/Disable** - Toggle Google Consent Mode v2
-- **Wait Time** - Configure update delay (default: 500ms)
-- **Ads Data Redaction** - Redact ads data when consent is denied
-- **URL Passthrough** - Pass parameters through URLs when cookies unavailable
-- **Default Consent States** - Configure all 7 consent signals
-- **Regional Defaults** - Override consent states by country
-
-#### GTM Integration Tab
-- **Container ID** - Your Google Tag Manager container (GTM-XXXXXXX)
-- **Auto-inject** - Automatically load GTM script after Consent Studio
-
-## Subscription Required
-
-An account on [consent.studio](https://consent.studio) is required to use this plugin.
-
-### Pricing
-**Only €7/month** with unlimited pages and features
-
-### Highlights
-* 🇳🇱 Built in the Netherlands
-* 🇪🇺 100% European-owned infrastructure
-* 💰 One easy and affordable plan
-* 📄 Unlimited pages
-* 🔍 Daily cookie scan of your website
-* 📚 Extensive database of commonly used cookies with purpose explanations
-* 👥 Collaborate with colleagues
-* 📊 Statistics and analytics
-* 🌍 Geotargeting capabilities
-* 📝 Consent log with 1-year retention
-* ✅ Google Certified CMP Partner
-
-## Technical Details
-
-### Script Loading Priority
-The Consent Studio script loads at `wp_head` priority **-999999**, ensuring it loads:
-- Before Google Site Kit
-- Before Google Tag Manager (if not using auto-inject)
-- Before nearly all other WordPress plugins
-- As early as possible in the `<head>` section
-
-### Output Format
-The plugin generates the same output as the official Consent Studio snippet, with all settings configurable through the WordPress admin:
-
-```javascript
-window.bakery = {
-  googleConsentMode: { ... },
-  debug: false
-}
-```
-
-### Domain Detection
-The plugin automatically detects your WordPress domain and loads the appropriate `banner.js` script from Consent Studio's CDN.
-
-### Cookie Scanner
-The cookie scanner bypass (`#cs-scan`) is always enabled and cannot be disabled - this is required for Consent Studio's daily cookie scanning feature.
+- Requires WordPress 5.2 and PHP 7.2. No typed properties, `match` or other syntax newer than 7.2.
+- For a local or staging Consent Studio, point the plugin elsewhere with the `consent_studio_cmp_snippet_url` filter.
+- `Version` in `plugin.php`, `CONSENT_STUDIO_CMP_VERSION` and `Stable tag` in `readme.txt` must match.
 
 ## Support
 
-Need help? Contact us through:
-
-* 💬 **Live Chat** - Available in your [Consent Studio dashboard](https://consent.studio/app)
-* 📧 **Email** - support@consent.studio
-* 📚 **Knowledge Base** - [intercom.help/consent-studio](https://intercom.help/consent-studio/en)
-
-🇳🇱 **Dutch Support Available** - Our support is also available in Dutch (NL).
-
-## Documentation
-
-For more detailed documentation, visit:
-* **Plugin Documentation** - [learn.consent.studio](https://learn.consent.studio)
-* **Google Consent Mode Guide** - [learn.consent.studio/google-consent-mode](https://learn.consent.studio/google-consent-mode)
-* **GTM Template** - [tagmanager.google.com/gallery/#/owners/vallonic/templates/consent-studio-gtm-template](https://tagmanager.google.com/gallery/#/owners/vallonic/templates/consent-studio-gtm-template)
+- **Live chat** in your [Consent Studio dashboard](https://consent.studio/app)
+- **Email:** support@consent.studio (English and Dutch)
+- **Documentation:** [learn.consent.studio](https://learn.consent.studio)
 
 ## Changelog
 
-### 1.0.0 - 2025-01-XX
-**Major Release - Complete Plugin Rewrite**
-
-* ✨ **New**: Complete admin interface for settings management
-* ✨ **New**: Full Google Consent Mode v2 configuration
-* ✨ **New**: Regional consent defaults support
-* ✨ **New**: GTM integration with auto-injection
-* ✨ **New**: Debug mode for developers
-* ✨ **New**: Modern, clean admin UI with brand styling
-* ✨ **New**: OOP architecture with PSR-4 autoloading
-* ✨ **New**: Proper settings validation and sanitization
-* ✨ **New**: Uninstall cleanup
-* 🔧 **Improved**: Script loads at priority -999999 (before Site Kit)
-* 🔧 **Improved**: Professional WordPress coding standards
-* 🔧 **Improved**: Security hardening and capability checks
-* 🔧 **Changed**: Namespace changed from `Vallonic\ConsentStudio` to `ConsentStudio\CMP`
-* 🔧 **Changed**: Text domain changed to `consent-studio-cmp`
-
-### 0.1.0 - 2024-XX-XX
-* Initial release
-* Basic `banner.js` script injection
+See `readme.txt`.
 
 ## License
 
-Copyright © 2025 Vallonic B.V. All Rights Reserved.
+GPL-2.0-or-later. Copyright © 2025 Vallonic B.V. See [LICENSE](LICENSE).
 
-This plugin is proprietary software. You may use this plugin only with an active Consent Studio subscription. You may NOT:
-- Redistribute this plugin
-- Modify or create derivative works
-- Use this plugin without an active subscription
-- Remove or alter this license notice
+The settings page bundles [Phosphor Icons](https://phosphoricons.com) (MIT).
 
-For more information, visit [consent.studio/license](https://consent.studio/legal/licenses)
-
-## Terms and Conditions
-
-By using this plugin and the Consent Studio service, you agree to the Consent Studio Terms and Conditions, which can be found at [https://consent.studio/legal/terms](https://consent.studio/legal/terms).
-
-## Credits
-
-Developed by [Vallonic B.V.](https://vallonic.com)
-
-🇳🇱 Proudly made in the Netherlands
-🇪🇺 100% European infrastructure
+By using this plugin and the Consent Studio service, you agree to the [Consent Studio Terms and Conditions](https://consent.studio/legal/terms).

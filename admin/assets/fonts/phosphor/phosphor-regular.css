@@ -1,0 +1,149 @@
+@font-face {
+  font-family: "Phosphor";
+  src: url("./Phosphor-Regular.woff2") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+  font-display: block;
+}
+
+.ph {
+  /* use !important to prevent issues with browser extensions that change fonts */
+  font-family: "Phosphor" !important;
+  speak: never;
+  font-style: normal;
+  font-weight: normal;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+
+  /* Enable Ligatures */
+  letter-spacing: 0;
+  -webkit-font-feature-settings: "liga";
+  -moz-font-feature-settings: "liga=1";
+  -moz-font-feature-settings: "liga";
+  -ms-font-feature-settings: "liga" 1;
+  font-feature-settings: "liga";
+  -webkit-font-variant-ligatures: discretionary-ligatures;
+  -moz-font-variant-ligatures: discretionary-ligatures;
+  font-variant-ligatures: discretionary-ligatures;
+
+  /* Better Font Rendering */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.ph-address-book::before { content: "\e900"; }
+.ph-air-traffic-control::before { content: "\e901"; }
+.ph-airplane::before { content: "\e902"; }
+.ph-airplane-in-flight::before { content: "\e903"; }
+.ph-airplane-landing::before { content: "\e904"; }
+.ph-airplane-takeoff::before { content: "\e905"; }
+.ph-airplane-tilt::before { content: "\e906"; }
+.ph-airplay::before { content: "\e907"; }
+.ph-alarm::before { content: "\e908"; }
+.ph-alien::before { content: "\e909"; }
+.ph-align-bottom::before { content: "\e90a"; }
+.ph-align-bottom-simple::before { content: "\e90b"; }
+.ph-align-center-horizontal::before { content: "\e90c"; }
+.ph-align-center-horizontal-simple::before { content: "\e90d"; }
+.ph-align-center-vertical::before { content: "\e90e"; }
+.ph-align-center-vertical-simple::before { content: "\e90f"; }
+.ph-align-left::before { content: "\e910"; }
+.ph-align-left-simple::before { content: "\e911"; }
+.ph-align-right::before { content: "\e912"; }
+.ph-align-right-simple::before { content: "\e913"; }
+.ph-align-top::before { content: "\e914"; }
+.ph-align-top-simple::before { content: "\e915"; }
+.ph-anchor::before { content: "\e916"; }
+.ph-anchor-simple::before { content: "\e917"; }
+.ph-android-logo::before { content: "\e918"; }
+.ph-angular-logo::before { content: "\e919"; }
+.ph-aperture::before { content: "\e91a"; }
+.ph-app-store-logo::before { content: "\e91b"; }
+.ph-app-window::before { content: "\e91c"; }
+.ph-apple-logo::before { content: "\e91d"; }
+.ph-apple-podcasts-logo::before { content: "\e91e"; }
+.ph-archive::before { content: "\e91f"; }
+.ph-archive-box::before { content: "\e920"; }
+.ph-archive-tray::before { content: "\e921"; }
+.ph-armchair::before { content: "\e922"; }
+.ph-arrow-arc-left::before { content: "\e923"; }
+.ph-arrow-arc-right::before { content: "\e924"; }
+.ph-arrow-bend-double-up-left::before { content: "\e925"; }
+.ph-arrow-bend-double-up-right::before { content: "\e926"; }
+.ph-arrow-bend-down-left::before { content: "\e927"; }
+.ph-arrow-bend-down-right::before { content: "\e928"; }
+.ph-arrow-bend-left-down::before { content: "\e929"; }
+.ph-arrow-bend-left-up::before { content: "\e92a"; }
+.ph-arrow-bend-right-down::before { content: "\e92b"; }
+.ph-arrow-bend-right-up::before { content: "\e92c"; }
+.ph-arrow-bend-up-left::before { content: "\e92d"; }
+.ph-arrow-bend-up-right::before { content: "\e92e"; }
+.ph-arrow-circle-down::before { content: "\e92f"; }
+.ph-arrow-circle-down-left::before { content: "\e930"; }
+.ph-arrow-circle-down-right::before { content: "\e931"; }
+.ph-arrow-circle-left::before { content: "\e932"; }
+.ph-arrow-circle-right::before { content: "\e933"; }
+.ph-arrow-circle-up::before { content: "\e934"; }
+.ph-arrow-circle-up-left::before { content: "\e935"; }
+.ph-arrow-circle-up-right::before { content: "\e936"; }
+.ph-arrow-clockwise::before { content: "\e937"; }
+.ph-arrow-counter-clockwise::before { content: "\e938"; }
+.ph-arrow-down::before { content: "\e939"; }
+.ph-arrow-down-left::before { content: "\e93a"; }
+.ph-arrow-down-right::before { content: "\e93b"; }
+.ph-arrow-elbow-down-left::before { content: "\e93c"; }
+.ph-arrow-elbow-down-right::before { content: "\e93d"; }
+.ph-arrow-elbow-left::before { content: "\e93e"; }
+.ph-arrow-elbow-left-down::before { content: "\e93f"; }
+.ph-arrow-elbow-left-up::before { content: "\e940"; }
+.ph-arrow-elbow-right::before { content: "\e941"; }
+.ph-arrow-elbow-right-down::before { content: "\e942"; }
+.ph-arrow-elbow-right-up::before { content: "\e943"; }
+.ph-arrow-elbow-up-left::before { content: "\e944"; }
+.ph-arrow-elbow-up-right::before { content: "\e945"; }
+.ph-arrow-fat-down::before { content: "\e946"; }
+.ph-arrow-fat-left::before { content: "\e947"; }
+.ph-arrow-fat-line-down::before { content: "\e948"; }
+.ph-arrow-fat-line-left::before { content: "\e949"; }
+.ph-arrow-fat-line-right::before { content: "\e94a"; }
+.ph-arrow-fat-line-up::before { content: "\e94b"; }
+.ph-arrow-fat-lines-down::before { content: "\e94c"; }
+.ph-arrow-fat-lines-left::before { content: "\e94d"; }
+.ph-arrow-fat-lines-right::before { content: "\e94e"; }
+.ph-arrow-fat-lines-up::before { content: "\e94f"; }
+.ph-arrow-fat-right::before { content: "\e950"; }
+.ph-arrow-fat-up::before { content: "\e951"; }
+.ph-arrow-left::before { content: "\e952"; }
+.ph-arrow-line-down::before { content: "\e953"; }
+.ph-arrow-line-down-left::before { content: "\e954"; }
+.ph-arrow-line-down-right::before { content: "\e955"; }
+.ph-arrow-line-left::before { content: "\e956"; }
+.ph-arrow-line-right::before { content: "\e957"; }
+.ph-arrow-line-up::before { content: "\e958"; }
+.ph-arrow-line-up-left::before { content: "\e959"; }
+.ph-arrow-line-up-right::before { content: "\e95a"; }
+.ph-arrow-right::before { content: "\e95b"; }
+.ph-arrow-square-down::before { content: "\e95c"; }
+.ph-arrow-square-down-left::before { content: "\e95d"; }
+.ph-arrow-square-down-right::before { content: "\e95e"; }
+.ph-arrow-square-in::before { content: "\e95f"; }
+.ph-arrow-square-left::before { content: "\e960"; }
+.ph-arrow-square-out::before { content: "\e961"; }
+.ph-arrow-square-right::before { content: "\e962"; }
+.ph-arrow-square-up::before { content: "\e963"; }
+.ph-arrow-square-up-left::before { content: "\e964"; }
+.ph-arrow-square-up-right::before { content: "\e965"; }
+.ph-arrow-u-down-left::before { content: "\e966"; }
+.ph-arrow-u-down-right::before { content: "\e967"; }
+.ph-arrow-u-left-down::before { content: "\e968"; }
+.ph-arrow-u-left-up::before { content: "\e969"; }
+.ph-arrow-u-right-down::before { content: "\e96a"; }
+.ph-arrow-u-right-up::before { content: "\e96b"; }
+.ph-arrow-u-up-left::before { content: "\e96c"; }
+.ph-arrow-u-up-right::before { content: "\e96d"; }
+.ph-arrow-up::before { content: "\e96e"; }
+.ph-arrow-up-left::before { content: "\e96f"; }
+.ph-arrow-up-right::before { content: "\e970"; }
+.ph-check-circle::before { content: "\ea53"; }
+.ph-x-circle::before { content: "\ec4d"; }

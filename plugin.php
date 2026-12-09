@@ -1,8 +1,8 @@
 <?php
 /**
- * Consent Studio CMP - WordPress Plugin
+ * Consent Studio CMP
  *
- * Professional WordPress plugin for Consent Studio CMP integration with
+ * The official plugin for Consent Studio CMP integration with
  * configurable Google Consent Mode v2 settings and GTM integration.
  *
  * 🇳🇱 Built in the Netherlands
@@ -13,20 +13,20 @@
  *
  * @author            Vallonic B.V.
  * @copyright         2025 Vallonic B.V.
- * @license           Proprietary - All Rights Reserved
+ * @license           GPL-2.0-or-later
  *
  * @wordpress-plugin
  * Plugin Name:       Consent Studio CMP
  * Plugin URI:        https://consent.studio
  * Description:       European-owned Consent Management Platform with Google Consent Mode v2 integration. Configure consent banners, cookie categories, and compliance settings.
- * Version:           1.0.0
+ * Version:           2.0.0
  * Requires at least: 5.2
  * Requires PHP:      7.2
  * Author:            Vallonic B.V.
  * Author URI:        https://vallonic.com
  * Text Domain:       consent-studio-cmp
- * License:           Proprietary
- * License URI:       https://consent.studio/legal/licenses
+ * License:           GPL-2.0-or-later
+ * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  */
 
 // Prevent direct access.
@@ -37,7 +37,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Plugin version constant
  */
-define( 'CONSENT_STUDIO_CMP_VERSION', '1.0.0' );
+define( 'CONSENT_STUDIO_CMP_VERSION', '2.0.0' );
+
+/**
+ * Main plugin file
+ */
+define( 'CONSENT_STUDIO_CMP_FILE', __FILE__ );
 
 /**
  * Plugin directory path

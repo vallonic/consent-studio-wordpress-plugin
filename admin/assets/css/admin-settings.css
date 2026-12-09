@@ -744,8 +744,8 @@ body.folded .cs-save-bar {
 	width: 100%;
 	height: 100%;
 	background-image:
-		url('https://cdn.prod.website-files.com/678bb291a693e22c83d759b4/68c519afb26cbd692aa28496_vallonic__consent-studio__team-w-gradient__left-p-2000.png'),
-		url('https://cdn.prod.website-files.com/678bb291a693e22c83d759b4/68c51977a46d3d88bad3ecf6_vallonic__consent-studio__team-w-gradient__right.png');
+		url('../images/team-left.png'),
+		url('../images/team-right.png');
 	background-size: cover;
 	background-position: center;
 }
